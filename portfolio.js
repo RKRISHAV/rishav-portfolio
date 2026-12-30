@@ -81,11 +81,17 @@ form.addEventListener('submit', async e => {
       body:new URLSearchParams(new FormData(form)).toString(),
       signal:AbortSignal.timeout(15000)
     });
-    if (!response.ok) throw new Error('Submission failed');
+    if (!response.ok || (response.headers.get('content-type')?.includes('text/html') && (await response.text()).includes('id="intro"'))) throw new Error('Submission failed');
     form.reset();
     window.location.assign(form.action);
   } catch {
-    status.textContent = 'I couldn’t confirm delivery. Please email rishav19.90.rk@gmail.com directly.';
+    const fields = new FormData(form);
+    const draft = document.createElement('a');
+    const body = fields.get('message') + '\n\n' + fields.get('name') + '\n' + fields.get('email');
+    draft.href = one('.email').href + '?subject=' + encodeURIComponent(fields.get('topic')) + '&body=' + encodeURIComponent(body);
+    draft.textContent = 'Open this message in your email app ↗';
+    status.textContent = 'Delivery could not be confirmed. Your message is still here. ';
+    status.append(draft);
     submit.disabled = false;
   }
 });
