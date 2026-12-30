@@ -1,0 +1,91 @@
+'use strict';
+const one = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const menu = one('.menu');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  one('nav').classList.toggle('open', open);
+}
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) setMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+});
+// Results can be explored with the keyboard as well as the two arrows.
+const tabs = all('[role=tab]');
+let current = 0;
+function showResult(index, focus = false) {
+  current = (index + tabs.length) % tabs.length;
+  tabs.forEach((tab, i) => {
+    const active = current === i;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+  });
+  if (focus) tabs[current].focus({preventScroll:true});
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => showResult(i));
+  tab.addEventListener('keydown', e => {
+    const keys = {ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:tabs.length-1};
+    if (Object.hasOwn(keys, e.key)) {
+      e.preventDefault();
+      showResult(keys[e.key], true);
+    }
+  });
+});
+all('[data-step]').forEach(button => button.addEventListener('click', () => showResult(current + Number(button.dataset.step))));
+function choose(selector, handler) {
+  const buttons = all(selector);
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(button === b)));
+    handler(i);
+  }));
+}
+choose('.filter button', index => {
+  const type = ['', 'sales', 'engineering'][index];
+  all('[data-type]').forEach(el => { el.hidden = !el.dataset.type.includes(type); });
+});
+const examples = [
+  one('#reply').textContent,
+  'Catalyst is for students already enrolled in college or university who want to build software engineering skills.',
+  'Catalyst runs for two years alongside your college studies.'
+];
+choose('.questions button', index => { one('#reply').textContent = examples[index]; });
+function priceComparison() {
+  const fees = one('#fees').checked;
+  const a = 58 + (fees ? 14 : 0);
+  const b = 62 + (fees ? 5 : 0);
+  one('#store-a').textContent = '₹' + a;
+  one('#store-b').textContent = '₹' + b;
+  one('#saving').textContent = 'Store ' + (a < b ? 'A' : 'B') + ' saves you ₹' + Math.abs(a-b) + (fees ? ' with fees.' : ' before fees.');
+}
+one('#fees').addEventListener('change', priceComparison);
+priceComparison();
+const form = one('form');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const submit = form.querySelector('button');
+  const status = form.querySelector('[role=status]');
+  if (submit.disabled) return;
+  submit.disabled = true;
+  status.textContent = 'Sending…';
+  try {
+    const response = await fetch('/', {
+      method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams(new FormData(form)).toString(),
+      signal:AbortSignal.timeout(15000)
+    });
+    if (!response.ok) throw new Error('Submission failed');
+    form.reset();
+    window.location.assign(form.action);
+  } catch {
+    status.textContent = 'I couldn’t confirm delivery. Please email rishav19.90.rk@gmail.com directly.';
+    submit.disabled = false;
+  }
+});
