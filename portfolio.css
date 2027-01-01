@@ -253,3 +253,51 @@ h1{font-size:calc(9.22 * var(--u));line-height:1.015}
 .total{right:0}
 }
 form [role=status] a{display:inline-block;color:var(--mint);text-decoration:underline;margin-top:.35em}
+
+/* Keep key results next to the introduction. */
+.proof{display:flex;gap:1.35em;margin-top:1.4em;align-items:stretch}
+.proof a{display:flex;align-items:center;gap:.65em;line-height:1.26;color:#e6edea;font-size:clamp(13px,1.08vw,16px);max-width:15.2em;text-align:left}
+.proof a+a{border-left:1px solid #fff5;padding-left:1.35em;max-width:16.2em}
+.proof b{color:var(--mint);font-size:1.8em;letter-spacing:-.04em}
+.proof a:hover,.getcv:hover{color:var(--mint)}
+.getcv{font-size:clamp(15px,1.35vw,20px);font-weight:700;text-decoration:underline;text-underline-offset:6px;padding:10px 0}
+.hero .label{font-size:clamp(12px,1.14vw,17px)}
+.actions{margin-top:1.45em}
+.live{font-size:.9em;margin-top:16px}
+.live a{margin-bottom:5px}
+.lab,.event{background:radial-gradient(ellipse at 100% 0,#154438,transparent 78%),#08171a}
+#ask{font-size:1.15em;font-weight:bold}
+#answer{margin:.5em 0 1em;line-height:1.5}
+.citation{padding:.75em 1em;background:#ffffff0c;border-left:3px solid var(--mint);font-size:.94em;margin-bottom:.8em}
+.citation b,.event strong{color:var(--mint)}
+.citation p{margin-top:.28em}
+.event strong{font:normal clamp(58px,6vw,94px)/1.15 var(--display);display:block;margin:.27em 0 .1em;letter-spacing:-.06em}
+.progress{background:linear-gradient(90deg,var(--mint) 85.353535%,#54716b 85.353535%);height:12px;border-radius:3px;margin:1.45em 0 .5em}
+.legend{display:flex;justify-content:space-between;font-size:.86em;color:#cfe2dc}
+.order label{min-height:44px}
+#questions,#fees{scroll-margin-top:22vh}
+@media(min-width:761px){
+.hero-text{padding-block:calc(3.2 * var(--u)) calc(4 * var(--u))}
+.lede{font-size:clamp(16px,1.86vw,28px)}
+}
+@media(max-width:980px){
+.proof{gap:12px}.proof a{max-width:14em}.proof a+a{max-width:14.6em;padding-left:12px}
+}
+@media(max-width:760px){
+.hero-text{padding-top:32px}
+.proof{justify-content:center;gap:1em}
+.proof a{display:block;flex:1;text-align:center;max-width:11.9em;text-wrap:balance}
+.proof a+a{max-width:12.9em}
+.proof b{display:block;margin-bottom:2px}
+.actions{gap:1.25em;margin-top:1.18em}
+.getcv{font-size:14px}
+.hero .label{letter-spacing:.105em;font-size:11.5px}
+.demo-head small{text-align:right}
+.lab .questions{gap:5px}
+.lab button{padding:.62em .72em}
+}
+@media(max-width:380px){.actions{gap:12px}.getcv{font-size:13px}.hero .label{font-size:10.5px}}
+/* Keep the host credit fully visible in a dedicated footer area. */
+body{position:relative}
+footer .wrap{padding-bottom:84px}
+iframe#nl-badge-frame{position:absolute!important;bottom:0!important;right:0!important}

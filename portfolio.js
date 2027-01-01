@@ -95,3 +95,21 @@ form.addEventListener('submit', async e => {
     submit.disabled = false;
   }
 });
+
+const policies = [
+  ['How long is the team trial?', '14 days. The trial guide gives an explicit duration.', 'Trial guide · p. 2', '“Team trials run for 14 days from activation.”'],
+  ['Can I promise SSO on the Team plan?', 'No. Single sign-on is restricted to Enterprise. Confirm the plan before quoting.', 'Plan guide · p. 4', '“Single sign-on is available on Enterprise only.”'],
+  ['Can we guarantee storage in India?', 'Unconfirmed. Ask the security team for a written residency commitment before replying.', 'No supporting passage', 'Neither the trial guide nor the plan guide specifies a storage location.']
+];
+choose('.lab button', index => {
+  ['ask', 'answer', 'source', 'quote'].forEach((id,i) => {
+    document.getElementById(id).textContent = policies[index][i];
+  });
+});
+function revealTarget(hash) {
+  if (!hash.startsWith('#')) return;
+  const target = document.getElementById(hash.slice(1));
+  if (target?.closest('[data-type][hidden]')) one('.filter button').click();
+}
+all('a[href^="#"]').forEach(a => a.addEventListener('click', () => revealTarget(a.hash)));
+window.addEventListener('hashchange', () => revealTarget(location.hash));
