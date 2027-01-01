@@ -56,7 +56,7 @@ const examples = [
   'Catalyst is for students already enrolled in college or university who want to build software engineering skills.',
   'Catalyst runs for two years alongside your college studies.'
 ];
-choose('.questions button', index => { one('#reply').textContent = examples[index]; });
+choose('#questions button', index => { one('#reply').textContent = examples[index]; });
 function priceComparison() {
   const fees = one('#fees').checked;
   const a = 58 + (fees ? 14 : 0);
